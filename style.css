@@ -1,0 +1,427 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  /* BLUE THEME: Replaced linear-gradient with a solid dark blue */
+  background-color: #222831;
+  color: #eeeeee;
+  min-height: 100vh;
+  line-height: 1.6;
+}
+
+header {
+  background: rgba(0, 0, 0, 0.3);
+  text-align: center;
+  padding: 30px 20px;
+  /* BLUE THEME: Changed border color */
+  border-bottom: 3px solid #00adb5;
+}
+
+header h1 {
+  /* BLUE THEME: Changed text color */
+  color: #00adb5;
+  font-size: 2.5rem;
+  margin-bottom: 10px;
+}
+
+header p {
+  color: #aaaaaa;
+  font-size: 1.1rem;
+}
+
+.container {
+  display: flex;
+  flex-wrap: wrap;
+  max-width: 1400px;
+  margin: 30px auto;
+  padding: 0 20px;
+  gap: 30px;
+}
+
+.form-container {
+  flex: 1;
+  min-width: 300px;
+  max-width: 400px;
+  /* BLUE THEME: Changed background and border */
+  background: #393e46;
+  padding: 25px;
+  border-radius: 15px;
+  border: 1px solid rgba(0, 173, 181, 0.2);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  height: fit-content;
+}
+
+.form-container h2 {
+  /* BLUE THEME: Changed text color */
+  color: #00adb5;
+  margin-bottom: 20px;
+  font-size: 1.5rem;
+  text-align: center;
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 8px;
+  /* BLUE THEME: Changed text color */
+  color: #00adb5;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.form-container input,
+.form-container select {
+  width: 100%;
+  padding: 12px 15px;
+  /* BLUE THEME: Changed border and background */
+  border: 2px solid #222831;
+  border-radius: 8px;
+  background: #222831;
+  color: #eeeeee;
+  font-size: 1rem;
+}
+
+.form-container input:focus,
+.form-container select:focus {
+  outline: none;
+  /* BLUE THEME: Changed focus border color */
+  border-color: #00adb5;
+}
+
+.form-container input::placeholder {
+  color: #888888;
+}
+
+.form-container select option {
+  background: #222831;
+  color: #eeeeee;
+}
+
+.form-container button {
+  width: 100%;
+  padding: 15px;
+  /* BLUE THEME: Changed background */
+  background: #00adb5;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 1.1rem;
+  font-weight: bold;
+  cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.form-container button:hover {
+  /* BLUE THEME: Changed hover background */
+  background: #008c94;
+}
+
+.hero-list-container {
+  flex: 2;
+  min-width: 300px;
+}
+
+.list-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  gap: 15px; /* ADDED for spacing */
+  flex-wrap: wrap; /* ADDED for responsiveness */
+}
+
+/* --- NEW: Styles for the search bar --- */
+#search-input {
+  padding: 10px 15px;
+  border: 2px solid #393e46; /* Matches card background */
+  border-radius: 8px;
+  background: #222831; /* Matches page background */
+  color: #eeeeee;
+  font-size: 0.9rem;
+  width: 250px;
+  transition: all 0.3s;
+}
+
+#search-input:focus {
+  outline: none;
+  border-color: #00adb5; /* Highlights with theme color on focus */
+  width: 300px; /* Expands slightly on focus */
+}
+/* --- END of new styles --- */
+
+.list-header h2 {
+  /* BLUE THEME: Changed text color */
+  color: #00adb5;
+  font-size: 1.5rem;
+}
+
+.refresh-btn {
+  padding: 10px 20px;
+  /* BLUE THEME: Changed colors */
+  background: rgba(0, 173, 181, 0.1);
+  color: #00adb5;
+  border: 2px solid #00adb5;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+.refresh-btn:hover {
+  /* BLUE THEME: Changed hover colors */
+  background: #00adb5;
+  color: white;
+}
+
+#hero-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.loading {
+  grid-column: 1 / -1;
+  text-align: center;
+  color: #888888;
+  font-size: 1.2rem;
+  padding: 40px;
+}
+
+.error {
+  grid-column: 1 / -1;
+  text-align: center;
+  color: #ff6b6b;
+  font-size: 1.1rem;
+  padding: 40px;
+  background: rgba(255, 107, 107, 0.1);
+  border-radius: 10px;
+  border: 1px solid rgba(255, 107, 107, 0.3);
+}
+
+.hero-card {
+  /* BLUE THEME: Changed background and border */
+  background: #393e46;
+  border-radius: 15px;
+  padding: 20px;
+  border-left: 4px solid #00adb5;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  position: relative;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.hero-card:hover {
+  transform: translateY(-5px);
+  /* BLUE THEME: Changed hover shadow color */
+  box-shadow: 0 8px 25px rgba(0, 173, 181, 0.2);
+}
+
+.hero-card h3 {
+  /* BLUE THEME: Changed text color and border */
+  color: #00adb5;
+  font-size: 1.4rem;
+  margin-bottom: 15px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(0, 173, 181, 0.2);
+}
+
+.hero-card p {
+  margin: 8px 0;
+  font-size: 0.95rem;
+}
+
+.hero-card strong {
+  /* BLUE THEME: Changed text color */
+  color: #00adb5;
+  margin-right: 5px;
+}
+
+/* Role badges remain multicolored for clarity */
+.role-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  margin-top: 10px;
+}
+.role-tank {
+  background: #3498db;
+  color: white;
+}
+.role-fighter {
+  background: #e67e22;
+  color: white;
+}
+.role-assassin {
+  background: #9b59b6;
+  color: white;
+}
+.role-mage {
+  background: #1abc9c;
+  color: white;
+}
+.role-marksman {
+  background: #f39c12;
+  color: white;
+}
+.role-support {
+  background: #2ecc71;
+  color: white;
+}
+
+.card-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 15px;
+  padding-top: 15px;
+  /* BLUE THEME: Changed border color */
+  border-top: 1px solid rgba(0, 173, 181, 0.2);
+}
+
+/* BLUE THEME: Redesigned buttons */
+.delete-btn,
+.update-btn {
+  flex: 1;
+  padding: 8px 15px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: bold;
+  transition: all 0.3s ease;
+  border: none;
+}
+
+.delete-btn {
+  background: #e74c3c;
+  color: white;
+}
+.delete-btn:hover {
+  background: #c0392b;
+}
+
+.update-btn {
+  background: #7f8c8d;
+  color: white;
+}
+.update-btn:hover {
+  background: #95a5a6;
+}
+
+footer {
+  text-align: center;
+  padding: 20px;
+  margin-top: 40px;
+  background: rgba(0, 0, 0, 0.3);
+  /* BLUE THEME: Changed border color */
+  border-top: 1px solid rgba(0, 173, 181, 0.2);
+}
+
+footer p {
+  color: #888888;
+  font-size: 0.9rem;
+}
+
+@media (max-width: 768px) {
+  header h1 {
+    font-size: 1.8rem;
+  }
+
+  .container {
+    flex-direction: column;
+  }
+
+  .form-container {
+    max-width: 100%;
+  }
+
+  .list-header {
+    flex-direction: column;
+    gap: 15px;
+    text-align: center;
+  }
+
+  #hero-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* --- Styles for the Edit Form inside Hero Card --- */
+.edit-form {
+  margin-top: 15px;
+  padding-top: 15px;
+  border-top: 1px solid rgba(0, 173, 181, 0.2);
+}
+
+.edit-form label {
+  display: block;
+  margin-bottom: 5px;
+  margin-top: 10px;
+  color: #00adb5;
+  font-weight: 600;
+  font-size: 0.8rem;
+}
+
+.edit-form input,
+.edit-form select {
+  width: 100%;
+  padding: 8px 10px;
+  border: 2px solid #222831;
+  border-radius: 6px;
+  background: #222831;
+  color: #eeeeee;
+  font-size: 0.9rem;
+}
+
+.edit-form input:focus,
+.edit-form select:focus {
+  outline: none;
+  border-color: #00adb5;
+}
+
+.edit-form-buttons {
+  display: flex;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.save-btn {
+  flex: 1;
+  padding: 8px 15px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: bold;
+  transition: all 0.3s ease;
+  border: none;
+  background: #00adb5;
+  color: white;
+}
+
+.save-btn:hover {
+  background: #008c94;
+}
+
+.cancel-btn {
+  flex: 1;
+  padding: 8px 15px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: bold;
+  transition: all 0.3s ease;
+  border: none;
+  background: #7f8c8d;
+  color: white;
+}
+
+.cancel-btn:hover {
+  background: #95a5a6;
+}
